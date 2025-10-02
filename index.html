@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're Invited! 🎉</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Progress indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <!-- Music Player -->
+    <div class="music-player" id="musicPlayer">
+        <button class="music-toggle" id="musicToggle">
+            <span class="music-icon">🎵</span>
+            <span class="music-text">Play Music</span>
+        </button>
+    </div>
+    
+    <!-- Cursor Trail -->
+    <canvas id="cursorCanvas"></canvas>
+    
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-tech-house-vibes-130.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Section 1: Hero with Parallax -->
+    <section class="hero-section" id="hero">
+        <div class="parallax-bg" data-speed="0.5"></div>
+        <div class="hero-content">
+            <div class="hero-text fade-in-up">
+                <h1 class="hero-title">
+                    <span class="title-line">A Special</span>
+                    <span class="title-line">Evening</span>
+                    <span class="title-line">Just For You!</span>
+                </h1>
+                <p class="hero-subtitle">An exclusive celebration for you and your beautiful family 💖</p>
+                <div class="scroll-indicator">
+                    <div class="mouse">
+                        <div class="wheel"></div>
+                    </div>
+                    <div class="arrow-down">
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+    </section>
+
+    <!-- Section 2: Event Details with Parallax Cards -->
+    <section class="details-section" id="details">
+        <div class="parallax-layer" data-speed="0.3">
+            <div class="section-header scroll-reveal">
+                <h2 class="section-title glow-text">Event Details</h2>
+                <p class="section-subtitle">This evening is reserved exclusively for your family ✨</p>
+                <div class="title-underline"></div>
+            </div>
+            
+            <!-- Countdown Timer -->
+            <div class="countdown-container scroll-reveal" data-delay="50">
+                <div class="countdown-label">Counting down to the special day!</div>
+                <div class="countdown-timer" id="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="days">00</div>
+                        <div class="countdown-label-small">Days</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="hours">00</div>
+                        <div class="countdown-label-small">Hours</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="minutes">00</div>
+                        <div class="countdown-label-small">Minutes</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="seconds">00</div>
+                        <div class="countdown-label-small">Seconds</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="details-grid">
+                <div class="detail-card scroll-reveal card-shine" data-delay="100">
+                    <div class="card-glow"></div>
+                    <div class="card-icon pulse-icon">📅</div>
+                    <h3>When</h3>
+                    <p class="detail-main" id="eventDate">Saturday, October 15th</p>
+                    <p class="detail-sub" id="eventTime">7:00 PM onwards</p>
+                    <div class="card-corner"></div>
+                </div>
+                
+                <div class="detail-card scroll-reveal card-shine" data-delay="200">
+                    <div class="card-glow"></div>
+                    <div class="card-icon pulse-icon">📍</div>
+                    <h3>Where</h3>
+                    <p class="detail-main" id="eventLocation">My Place</p>
+                    <p class="detail-sub" id="eventAddress">A special venue awaits</p>
+                    <div class="card-corner"></div>
+                </div>
+                
+                <div class="detail-card scroll-reveal card-shine" data-delay="300">
+                    <div class="card-glow"></div>
+                    <div class="card-icon pulse-icon">👔</div>
+                    <h3>Dress Code</h3>
+                    <p class="detail-main">Casual Chic</p>
+                    <p class="detail-sub">Come as you are</p>
+                    <div class="card-corner"></div>
+                </div>
+                
+                <div class="detail-card scroll-reveal card-shine" data-delay="400">
+                    <div class="card-glow"></div>
+                    <div class="card-icon pulse-icon">🎈</div>
+                    <h3>Kid-Friendly</h3>
+                    <p class="detail-main">Games & Fun Activities</p>
+                    <p class="detail-sub">Entertainment for all ages</p>
+                    <div class="card-corner"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Personal Message with Image Parallax -->
+    <section class="message-section" id="message">
+        <div class="parallax-image" data-speed="0.4"></div>
+        <div class="message-overlay">
+            <div class="message-content scroll-reveal">
+                <div class="message-icon">💝</div>
+                <h2>A Personal Invitation</h2>
+                <div class="message-text">
+                    <p>My Dear Friend,</p>
+                    <p>
+                        This is a very special evening planned just for you and your wonderful family. 
+                        No one else - just us, good food, great conversation, and lots of fun for the kids! 
+                        I wanted to create a warm, intimate gathering where we can truly enjoy each other's company. 
+                        Your presence means everything to me!
+                    </p>
+                    <p class="message-signature">- With all my heart 💕</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Timeline with Scroll Animation -->
+    <section class="timeline-section" id="timeline">
+        <div class="section-header scroll-reveal">
+            <h2 class="section-title">Event Timeline</h2>
+            <p class="section-subtitle">Plan your day with us! ⏰</p>
+            <div class="title-underline"></div>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item scroll-reveal" data-delay="100">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>7:00 PM</h3>
+                    <p>Arrival & Welcome</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item scroll-reveal" data-delay="200">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>7:30 PM</h3>
+                    <p>Family Dinner & Refreshments 🍽️</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item scroll-reveal" data-delay="300">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>8:30 PM</h3>
+                    <p>Main Celebration</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item scroll-reveal" data-delay="400">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>9:00 PM</h3>
+                    <p>Kids Games & Family Fun 🎮🎨</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="footer-content">
+            <p class="footer-text">This special evening awaits you and your loved ones! 🌟</p>
+            <div class="social-links">
+                <div class="heart-beat">❤️</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Response Modal -->
+    <div class="modal" id="responseModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">🎉</div>
+            <h2 id="modalTitle">Thank You!</h2>
+            <p id="modalMessage">Your response has been recorded.</p>
+            <button class="modal-btn" id="closeModal">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- Emergency Countdown Script -->
+    <script>
+        console.log('Emergency countdown script running...');
+        setTimeout(function() {
+            const d = document.getElementById('days');
+            const h = document.getElementById('hours');
+            const m = document.getElementById('minutes');
+            const s = document.getElementById('seconds');
+            
+            if (d && h && m && s) {
+                console.log('Elements found!');
+                const target = new Date('2025-10-12T19:00:00').getTime();
+                
+                function update() {
+                    const now = new Date().getTime();
+                    const diff = target - now;
+                    
+                    if (diff > 0) {
+                        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+                        
+                        d.textContent = String(days).padStart(2, '0');
+                        h.textContent = String(hours).padStart(2, '0');
+                        m.textContent = String(mins).padStart(2, '0');
+                        s.textContent = String(secs).padStart(2, '0');
+                        
+                        console.log('Countdown:', days, hours, mins, secs);
+                    }
+                }
+                
+                update();
+                setInterval(update, 1000);
+            } else {
+                console.log('Elements NOT found!');
+            }
+        }, 100);
+    </script>
+</body>
+</html>
